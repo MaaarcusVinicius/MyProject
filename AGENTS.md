@@ -1,0 +1,41 @@
+# AGENTS.md — C:\MyProjeto
+
+Convenções para qualquer agente (OpenCode Desktop 2.3.0) que trabalhe neste repositório.
+
+## Handoff entre sessões
+
+- **Ao encerrar/passar o bastão, use `/handoff [escopo]`** — não escreva
+  `HANDOFF.md` à mão para fechar a sessão.
+- Handoff é **por escopo**, não um arquivo global: cada área tem o seu
+  `<escopo>/HANDOFF.md`.
+- Se o escopo existente já tem `HANDOFF.md`, o comando **atualiza** esse arquivo;
+  não crie um segundo.
+- Handoff **documenta**, não corrige: não commita, não altera código.
+
+### Índice de handoffs
+
+| Escopo | Arquivo | Última atualização |
+| --- | --- | --- |
+| Comandos do projeto (`.opencode`) | `.opencode/HANDOFF.md` | 2026-11-17 |
+| Plugin `opencode-activity-border` | `.opencode/plugins/opencode-activity-border/HANDOFF.md` | 2026-11-17 |
+| Plugin `opencode-token-limits` | — (ainda sem handoff) | — |
+
+## Comandos (`.opencode/commands/`)
+
+- Todo `.md` em `.opencode/commands/` (plural) vira um comando `/nome`. O singular
+  `command/` também é lido (legado).
+- O nome do comando vem do caminho relativo: `commands/foo/bar.md` → `/foo/bar`.
+- **Documentação não entra em `commands/`** — senão vira comando indesejado.
+- O corpo do `.md` é o template; `$ARGUMENTS` é substituído pelos argumentos
+  digitados e `$1`, `$2`… são posicionais (o maior índice consome o resto).
+  Verificado no binário 2.3.0.
+- Atenção: `` !`comando` `` dentro do template **executa shell** na hora do
+  disparo. Não use crases com `!` em texto explicativo.
+
+## Git neste repositório
+
+- Há centenas de mudanças staged de sessões antigas (deleções em
+  `DesenvolvimentoWEB/`, adições em `SiacDBManager/`, `ExportXML/`…). **Nunca**
+  faça `git commit -a` nem `git add .` — selecione caminhos explícitos por sessão.
+- `.opencode/` não está no `.gitignore`; os arquivos são versionáveis, mas hoje
+  estão untracked.
