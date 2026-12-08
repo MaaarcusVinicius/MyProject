@@ -1,0 +1,40 @@
+opencode-token-limits — instalação rápida
+==========================================
+
+Requisitos: OpenCode Desktop 2.2.7+ (parte GUI). Node 18+ apenas se for recompilar.
+
+1) Copie esta pasta para:
+   Windows:      %USERPROFILE%\.config\opencode\plugins\opencode-token-limits
+   macOS/Linux:  ~/.config/opencode/plugins/opencode-token-limits
+
+2) Em <CONFIG_DIR>/opencode.jsonc adicione:
+
+   {
+     "$schema": "https://opencode.ai/config.json",
+     "plugins": [
+       {
+         "package": "./plugins/opencode-token-limits",
+         "options": { "top": 52, "right": 16, "pollMs": 1000, "limitsTtlMs": 10000 }
+       }
+     ]
+   }
+
+   A GUI do Desktop SÓ carrega plugins declarados na config GLOBAL.
+
+3) O bundle dist/gui-experimental.cjs JÁ VEM COMPILADO — não precisa buildar.
+   Se editar o src/, rode dentro da pasta:
+     npm install && npm run build
+
+4) Verifique:
+     opencode api get /api/plugin
+   → deve listar "token-limits" com server/rpc/gui ativos.
+
+5) Uso: passe o mouse no ícone (canto superior direito) para abrir;
+   clique para fixar; Esc ou clique fora para fechar. Atalho: mod+shift+u.
+
+Dados (duas fontes, sem mistura):
+- 3 linhas Rolling/Weekly/Monthly = /api/experimental/usage/limits (Console oficial).
+- tokens/min = eventos session.step.ended (medição local, janela de 60 s).
+- "Renova em X dias e Y horas." = go.monthly.resetsAt (nenhum método extra).
+
+Prompt completo para recriar do zero: SHARE-PROMPT.md

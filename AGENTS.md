@@ -2,6 +2,20 @@
 
 Convenções para qualquer agente (OpenCode Desktop 2.3.0) que trabalhe neste repositório.
 
+## Plugin "Default-Marcus" — regra de escopo (espelhada do AGENTS.md global)
+
+- **Antes de QUALQUER alteração visual ou nova funcionalidade**, pergunte ao
+  usuário se ele deseja criá-la **incorporando no plugin `Default-Marcus`**
+  (`~/.config/opencode/plugins/opencode-default-marcus`), em vez de criar um
+  plugin novo ou mexer em outro lugar. Aguarde a resposta antes de editar.
+- Só prossiga sem perguntar quando o próprio pedido já definir explicitamente
+  o destino da alteração.
+- `Default-Marcus` (ex-`Chat-Zoom`) é o plugin único de customizações de GUI
+  do OpenCode Desktop: zoom da fonte da conversa + item **"Novo Projeto"**
+  na sidebar/paleta (abre o seletor nativo de pasta direto em `C:\` via
+  `options.pickerPath`; o usuário define o diretório e o app abre o draft
+  nele, criando um separador de projeto novo).
+
 ## Handoff entre sessões
 
 - **Ao encerrar/passar o bastão, use `/handoff [escopo]`** — não escreva

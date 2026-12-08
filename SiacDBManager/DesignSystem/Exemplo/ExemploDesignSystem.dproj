@@ -1,0 +1,28 @@
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <ProjectGuid>{CD3E0489-0993-42F9-B0C5-20BA5274EE42}</ProjectGuid>
+    <MainSource>ExemploDesignSystem.dpr</MainSource>
+    <ProjectName>ExemploDesignSystem</ProjectName>
+    <AppType>Application</AppType>
+    <FrameworkType>VCL</FrameworkType>
+    <ProjectVersion>20.1</ProjectVersion>
+    <TargetedPlatforms>1</TargetedPlatforms>
+    <Platform Condition="'$(Platform)'==''">Win32</Platform>
+    <Config Condition="'$(Config)'==''">Debug</Config>
+    <AppEnableRuntimeThemes>true</AppEnableRuntimeThemes>
+    <AppDPIAwarenessMode>PerMonitorV2</AppDPIAwarenessMode>
+    <Manifest_File>$(BDS)\bin\default_app.manifest</Manifest_File>
+    <DCC_ExeOutput>Win32\$(Config)</DCC_ExeOutput>
+    <DCC_DcuOutput>Win32\$(Config)\dcu</DCC_DcuOutput>
+  </PropertyGroup>
+  <ItemGroup>
+    <DelphiCompile Include="$(MainSource)"><MainSource>MainSource</MainSource></DelphiCompile>
+    <DCCReference Include="ExemploDesignSystem.Formulario.pas"/>
+    <DCCReference Include="..\Siac.DesignSystem.Controles.pas"/>
+    <DCCReference Include="..\Siac.DesignSystem.Layout.pas"/>
+    <DCCReference Include="..\Siac.DesignSystem.Tema.pas"/>
+    <DCCReference Include="..\Siac.DesignSystem.Icones.pas"/>
+    <DCCReference Include="..\Siac.DesignSystem.Janelas.pas"/>
+  </ItemGroup>
+  <Import Project="$(BDS)\Bin\CodeGear.Delphi.Targets"/>
+</Project>

@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Limits — preview visual</title>
+    <!-- Mesma folha de estilo usada pelo plugin: uma única fonte de verdade. -->
+    <link rel="stylesheet" href="./src/style.css" />
+    <style>
+      html,
+      body {
+        margin: 0;
+        min-height: 100%;
+        background: #171717;
+      }
+      body {
+        min-height: 100vh;
+      }
+      .pv-note {
+        position: fixed;
+        left: 24px;
+        bottom: 24px;
+        max-width: 320px;
+        color: #6f6f6f;
+        font: 12px/1.6 ui-sans-serif, system-ui, "Segoe UI", sans-serif;
+      }
+      .pv-note strong {
+        color: #b9b9b9;
+        font-weight: 600;
+      }
+    </style>
+  </head>
+  <body>
+    <!--
+      Réplica exata da marcação gerada por src/widget.tsx.
+      No plugin o card começa OCULTO (open = false). Aqui ele abre por padrão
+      apenas para você comparar lado a lado com o print enviado.
+    -->
+    <div class="tl-root" id="tlRoot">
+      <button
+        type="button"
+        class="tl-trigger"
+        id="tlTrigger"
+        data-active="true"
+        aria-label="Limits: clique para fixar, passe o mouse para abrir"
+        aria-expanded="true"
+        title="Limits — clique para fixar"
+      >
+        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <path d="M3.2 14.5a8 8 0 1 1 13.6 0" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+          <path d="M10 10l4-3.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+          <circle cx="10" cy="10" r="1.5" fill="currentColor" />
+        </svg>
+      </button>
+
+      <div class="tl-card" id="tlCard" role="dialog" aria-label="Limits">
+        <div class="tl-head">
+          <span class="tl-title" title="Fonte oficial: /api/experimental/usage/limits (OpenCode Console)">Limits</span>
+          <div class="tl-head-actions">
+            <button type="button" class="tl-chevron tl-refresh" title="Recarregar do Console" aria-label="Recarregar limites">↻</button>
+            <button type="button" class="tl-chevron" title="Abrir Console oficial" aria-label="Abrir Console oficial">›</button>
+          </div>
+        </div>
+        <div class="tl-sub">When your Go usage resets</div>
+
+        <div class="tl-rows">
+          <div class="tl-row">
+            <div class="tl-row-top">
+              <div class="tl-row-left">
+                <span class="tl-row-label">Rolling</span>
+                <span class="tl-row-reset">Resets in 4h 53m</span>
+              </div>
+              <span class="tl-row-pct">0% used</span>
+            </div>
+            <div class="tl-bar"><div class="tl-bar-fill" style="width: 0%"></div></div>
+          </div>
+
+          <div class="tl-row">
+            <div class="tl-row-top">
+              <div class="tl-row-left">
+                <span class="tl-row-label">Weekly</span>
+                <span class="tl-row-reset">Resets in 3d 10h</span>
+              </div>
+              <span class="tl-row-pct">3% used</span>
+            </div>
+            <div class="tl-bar">
+              <div class="tl-bar-fill" style="width: 3%; min-width: 4px"></div>
+            </div>
+          </div>
+
+          <div class="tl-row">
+            <div class="tl-row-top">
+              <div class="tl-row-left">
+                <span class="tl-row-label">Monthly</span>
+                <span class="tl-row-reset">Resets in 27d 4h</span>
+              </div>
+              <span class="tl-row-pct">1% used</span>
+            </div>
+            <div class="tl-bar">
+              <div class="tl-bar-fill" style="width: 1%; min-width: 4px"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tl-section">
+          <div class="tl-section-head">
+            <span class="tl-section-title">Context by session</span>
+            <div class="tl-section-actions">
+              <span class="tl-section-hint">5 of 7</span>
+              <button
+                type="button"
+                class="tl-sort"
+                id="tlSort"
+                aria-label="Ordenar do menor para o maior"
+                title="Maior → menor (clique para inverter)"
+              >
+                ↓
+              </button>
+            </div>
+          </div>
+          <div class="tl-sessions" id="tlSessions" role="list">
+            <div class="tl-session" role="listitem" title="Auditoria de banco — 970k de 1M tokens (97%)">
+              <div class="tl-session-top">
+                <span class="tl-session-name">Auditoria de banco</span>
+                <span class="tl-session-pct tl-tone-red">97%</span>
+              </div>
+              <div class="tl-session-bar">
+                <div class="tl-session-fill tl-tone-red" style="width: 97%; min-width: 3px"></div>
+              </div>
+              <div class="tl-session-meta">
+                970k / 1.0M tokens<span class="tl-session-model"> · GPT-5.1</span>
+              </div>
+            </div>
+
+            <div class="tl-session" role="listitem" title="Refatoração do EDI — 820k de 1M tokens (82%)">
+              <div class="tl-session-top">
+                <span class="tl-session-name">Refatoração do EDI</span>
+                <span class="tl-session-pct tl-tone-orange">82%</span>
+              </div>
+              <div class="tl-session-bar">
+                <div class="tl-session-fill tl-tone-orange" style="width: 82%; min-width: 3px"></div>
+              </div>
+              <div class="tl-session-meta">
+                820k / 1.0M tokens<span class="tl-session-model"> · Claude Sonnet 4.5</span>
+              </div>
+            </div>
+
+            <div class="tl-session" role="listitem" title="Migração do banco legado — 680k de 1M tokens (68%)">
+              <div class="tl-session-top">
+                <span class="tl-session-name">Migração do banco legado</span>
+                <span class="tl-session-pct tl-tone-orange">68%</span>
+              </div>
+              <div class="tl-session-bar">
+                <div class="tl-session-fill tl-tone-orange" style="width: 68%; min-width: 3px"></div>
+              </div>
+              <div class="tl-session-meta">
+                680k / 1.0M tokens<span class="tl-session-model"> · DeepSeek V4 Pro</span>
+              </div>
+            </div>
+
+            <div class="tl-session is-current" role="listitem" title="Sessão atual — 260k de 1M tokens (26%)">
+              <div class="tl-session-top">
+                <span class="tl-session-name">Melhoria no plugin Token-limits</span>
+                <span class="tl-session-badge">atual</span>
+                <span class="tl-session-pct tl-tone-green">26%</span>
+              </div>
+              <div class="tl-session-bar">
+                <div class="tl-session-fill tl-tone-green" style="width: 26%; min-width: 3px"></div>
+              </div>
+              <div class="tl-session-meta">
+                260k / 1.0M tokens<span class="tl-session-model"> · DeepSeek V4.1 Flash 1017</span>
+              </div>
+            </div>
+
+            <div class="tl-session is-unknown" role="listitem" title="Sessão nova — sem medição de contexto ainda">
+              <div class="tl-session-top">
+                <span class="tl-session-name">Sessão nova</span>
+                <span class="tl-session-pct tl-tone-none">—</span>
+              </div>
+              <div class="tl-session-bar">
+                <div class="tl-session-fill tl-tone-none" style="width: 0%"></div>
+              </div>
+              <div class="tl-session-meta">no usage yet</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tl-foot">
+          <span class="tl-dot" aria-hidden="true"></span>
+          <span class="tl-tpm" id="tlTpm">1.2k</span>
+          <span class="tl-tpm-label">tokens/min</span>
+          <div class="tl-spark" id="tlSpark" aria-hidden="true"></div>
+        </div>
+
+        <div class="tl-renewal">
+          <svg class="tl-renewal-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <circle cx="8" cy="8" r="6.4" stroke="currentColor" stroke-width="1.3" />
+            <path d="M5.4 8.2l1.7 1.7 3.5-3.6" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span>Renova em 26 dias e 5 horas.</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="pv-note">
+      <strong>Preview visual</strong> — comparação com o print.<br />
+      No plugin o card nasce <strong>oculto</strong>: passe o mouse no ícone para
+      abrir, clique para fixar, <kbd>Esc</kbd> ou clique fora para fechar. Aqui ele
+      já está aberto/fixado para facilitar a comparação.<br />
+      Abra <code>?state=hidden</code> para ver o estado inicial real (só o ícone).<br />
+      <strong>Dados:</strong> as 3 linhas vêm de
+      <code>/api/experimental/usage/limits</code> (a mesma fonte do Console);
+      o rodapé <code>tokens/min</code> é medido localmente.<br />
+      <strong>Context by session:</strong> verde ≤ 60%, laranja 61–90%,
+      vermelho ≥ 91% — no máximo 5 sessões, ranqueadas pelo maior percentual.
+      O botão <strong>↓/↑</strong> inverte a ordem (clique nele aqui para testar).<br />
+      <strong>Ações por sessão:</strong> <code>/compact</code> compacta aquela
+      sessão; <code>/handoff</code> roda o comando, espera o agente terminar e
+      abre uma sessão nova na mesma pasta com o prompt já colado.
+    </div>
+
+    <script>
+      (() => {
+        const root = document.getElementById("tlRoot")
+        const trigger = document.getElementById("tlTrigger")
+        const card = document.getElementById("tlCard")
+        const tpm = document.getElementById("tlTpm")
+        const spark = document.getElementById("tlSpark")
+
+        // Preview: aberto e fixado por padrão para comparar com o print.
+        // Use ?state=hidden para ver exatamente o estado inicial do plugin.
+        const hidden = new URLSearchParams(location.search).get("state") === "hidden"
+        let open = !hidden
+        let pinned = !hidden
+
+        const render = () => {
+          card.style.display = open ? "" : "none"
+          trigger.dataset.active = String(open)
+          trigger.setAttribute("aria-expanded", String(open))
+        }
+
+        root.addEventListener("mouseenter", () => {
+          open = true
+          render()
+        })
+        root.addEventListener("mouseleave", () => {
+          if (!pinned) open = false
+          render()
+        })
+        trigger.addEventListener("click", () => {
+          pinned = !pinned
+          open = pinned
+          render()
+        })
+        document.addEventListener("keydown", (event) => {
+          if (event.key === "Escape") {
+            pinned = false
+            open = false
+            render()
+          }
+        })
+        document.addEventListener("pointerdown", (event) => {
+          if (pinned && !root.contains(event.target)) {
+            pinned = false
+            open = false
+            render()
+          }
+        })
+
+        // Botão ↓/↑: inverte a apresentação das MESMAS 5 sessões
+        // (sessões sem percentual continuam por último, como no plugin).
+        const sortBtn = document.getElementById("tlSort")
+        const sessionsList = document.getElementById("tlSessions")
+        let descending = true
+        sortBtn.addEventListener("click", () => {
+          descending = !descending
+          const rows = [...sessionsList.children]
+          const known = rows.filter((row) => !row.classList.contains("is-unknown"))
+          const unknown = rows.filter((row) => row.classList.contains("is-unknown"))
+          known.reverse().forEach((row) => sessionsList.appendChild(row))
+          unknown.forEach((row) => sessionsList.appendChild(row))
+          sortBtn.textContent = descending ? "↓" : "↑"
+          sortBtn.title = descending
+            ? "Maior → menor (clique para inverter)"
+            : "Menor → maior (clique para inverter)"
+          sortBtn.setAttribute(
+            "aria-label",
+            descending ? "Ordenar do menor para o maior" : "Ordenar do maior para o menor",
+          )
+        })
+
+        // Botões de ação por sessão (mesma marcação do widget real).
+        const compactSvg =
+          '<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M1.5 8h4.3M14.5 8h-4.3M2.5 4.9 5.7 8 2.5 11.1M13.5 4.9 10.3 8l3.2 3.1" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+        const handoffSvg =
+          '<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M9.2 2.5h4.3v11H9.2" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/><path d="M1.6 8h7.2M6.2 5.1 9.1 8l-2.9 2.9" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+        document.querySelectorAll(".tl-session-top").forEach((top) => {
+          const name = top.querySelector(".tl-session-name").textContent.trim()
+          const actions = document.createElement("span")
+          actions.className = "tl-session-actions"
+          actions.innerHTML =
+            `<button type="button" class="tl-action" aria-label="Compactar a sessão ${name}" title="/compact — compactar esta sessão">${compactSvg}</button>` +
+            `<button type="button" class="tl-action" aria-label="Handoff da sessão ${name}" title="/handoff — gera o handoff e abre uma nova sessão com o prompt colado">${handoffSvg}</button>`
+          top.insertBefore(actions, top.querySelector(".tl-session-pct"))
+        })
+
+        // Rodapé "vivo" só para demonstrar o tokens/min (dados mockados).
+        const bars = [4, 7, 3, 9, 6, 12, 8, 5, 11, 7, 9, 6]
+        const paintSpark = () => {
+          const max = Math.max(1, ...bars)
+          spark.innerHTML = bars
+            .map((bar) => `<span class="tl-spark-bar" style="height:${Math.max(1, Math.round((bar / max) * 18))}px"></span>`)
+            .join("")
+        }
+        let rate = 1240
+        setInterval(() => {
+          rate = Math.max(0, rate + Math.round((Math.random() - 0.45) * 320))
+          tpm.textContent = rate >= 1000 ? `${(rate / 1000).toFixed(1)}k` : String(rate)
+          bars.shift()
+          bars.push(Math.max(1, Math.round(rate / 120)))
+          paintSpark()
+        }, 1000)
+
+        paintSpark()
+        render()
+      })()
+    </script>
+  </body>
+</html>

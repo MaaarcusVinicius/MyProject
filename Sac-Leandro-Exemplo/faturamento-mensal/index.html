@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Faturamento mensal · SAC</title>
+  <link rel="stylesheet" href="siac.css">
+  <link rel="stylesheet" href="fluxo.css">
+  <script src="faturamento.js" defer></script>
+  <script src="fluxo.js" defer></script>
+</head>
+<body>
+  <main id="guided">
+    <header class="flow-header">
+      <div class="flow-brand"><strong>SAC</strong><span>Financeiro</span></div>
+      <div class="flow-header-actions">
+        <button type="button" id="guided-example">Carregar exemplo</button>
+        <button type="button" id="open-details">Ver detalhes <span aria-hidden="true">↗</span></button>
+      </div>
+    </header>
+
+    <div class="flow-page">
+      <div class="flow-title">
+        <div>
+          <h1>Faturamento mensal</h1>
+          <p id="flow-subtitle">Selecione os grupos que deseja faturar. O SAC sugere o mês e prepara os documentos do lote.</p>
+        </div>
+        <span class="simulation"><i aria-hidden="true"></i> Simulação</span>
+      </div>
+
+      <div class="flow-board">
+        <section id="flow-setup" class="flow-panel" aria-labelledby="flow-setup-title">
+          <h2 id="flow-setup-title">Preparar o faturamento</h2>
+          <form id="flow-form">
+            <div class="flow-scope">
+              <fieldset class="flow-groups">
+                <legend>Grupos de faturamento</legend>
+                <div class="flow-group-list">
+                  <label><input name="group" type="checkbox" value="sistemas"><span>SIAC Sistemas <small>Pessoa jurídica</small></span></label>
+                  <label><input name="group" type="checkbox" value="sistemas-pf"><span>SIAC Sistemas <small>Pessoa física · sem NFS-e</small></span></label>
+                  <label><input name="group" type="checkbox" value="host"><span>SIAC Host</span></label>
+                  <label><input name="group" type="checkbox" value="services"><span>SIAC Services</span></label>
+                </div>
+                <button type="button" class="flow-select-all" id="flow-select-all">Selecionar todos</button>
+              </fieldset>
+              <label>Mês de vencimento
+                <input name="month" inputmode="numeric" maxlength="7" placeholder="MM/AAAA" aria-describedby="month-suggestion" required>
+                <small id="month-suggestion" class="month-suggestion"></small>
+              </label>
+            </div>
+            <details class="flow-options">
+              <summary>Opções de emissão</summary>
+              <div class="flow-fields">
+                <label>Data de emissão <input name="date" inputmode="numeric" maxlength="10" placeholder="DD/MM/AAAA" required></label>
+                <label class="wide">Mensagem no boleto <input name="message" maxlength="80" value="Referente ao sistema de automação (SIAC / SIAD)"></label>
+                <label>Multa (%) <input name="fine" inputmode="decimal" value="0,00"></label>
+                <label>Mora ao dia (R$) <input name="interest" inputmode="decimal" value="0,00"></label>
+              </div>
+              <div class="flow-models" id="flow-models"></div>
+            </details>
+            <p class="form-feedback" id="flow-feedback" aria-live="polite"></p>
+            <dl class="flow-facts" aria-label="Prévia do faturamento">
+              <div><dt>Títulos aptos</dt><dd id="setup-titles">—</dd></div>
+              <div><dt>Valor a cobrar</dt><dd id="setup-amount">—</dd></div>
+              <div><dt>NFS-e previstas</dt><dd id="setup-notes">—</dd></div>
+            </dl>
+            <div class="flow-launch">
+              <button type="submit" class="primary flow-primary" id="start-flow" disabled>Iniciar faturamento <span aria-hidden="true">→</span></button>
+              <p>Ao iniciar, você confirma as NFS-e e a publicação fiscal. O envio das remessas segue pelo Sicoobnet.</p>
+            </div>
+          </form>
+        </section>
+
+        <section id="flow-work" class="flow-panel work-panel" aria-labelledby="work-title" hidden>
+          <div id="work-banner" class="work-banner" data-tone="ativo">
+            <div class="work-glyph" id="work-glyph" aria-hidden="true"></div>
+            <div class="work-intro" role="status">
+              <p class="work-label" id="work-label"></p>
+              <h2 id="work-title"></h2>
+              <p id="work-text"></p>
+            </div>
+          </div>
+          <dl class="flow-facts" aria-label="Resultado do processamento">
+            <div><dt>Títulos gerados</dt><dd id="work-titles"></dd></div>
+            <div><dt>Valor a cobrar</dt><dd id="work-amount"></dd></div>
+            <div><dt>Publicados no site</dt><dd id="work-published"></dd></div>
+          </dl>
+          <div id="work-extra"></div>
+          <div class="work-actions" id="work-actions" hidden>
+            <button type="button" class="primary flow-primary" id="work-action"></button>
+          </div>
+        </section>
+
+        <aside class="flow-tracker" aria-labelledby="tracker-title">
+          <header><h2 id="tracker-title">Etapas do faturamento</h2><output id="tracker-count">0 de 5 concluídas</output></header>
+          <div class="tracker-line" role="progressbar" aria-label="Etapas concluídas" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0"><div id="tracker-fill"></div></div>
+          <ol id="tracker-steps"></ol>
+        </aside>
+      </div>
+      <footer class="flow-footer">
+        <span>Dados fictícios</span>
+        <span>Avisos por e-mail desativados</span>
+      </footer>
+    </div>
+  </main>
+
+  <main id="detailed" class="sac-window" hidden>
+    <header class="window-head">
+      <h1>Faturamento mensal</h1>
+      <div class="head-actions">
+        <span>SIMULAÇÃO · SAC</span>
+        <button id="example" type="button">Carregar exemplo</button>
+        <button id="back-to-flow" type="button">Voltar ao fluxo guiado</button>
+      </div>
+    </header>
+
+    <dl class="context" aria-label="Dados do lote atual">
+      <div><dt>Empresa</dt><dd id="context-company">—</dd></div>
+      <div><dt>Mês de vencimento</dt><dd id="context-month">—</dd></div>
+      <div><dt>Situação</dt><dd id="context-status">Dados a informar</dd></div>
+    </dl>
+
+    <nav class="pages" aria-label="Rotinas do faturamento">
+      <button type="button" data-tab="titulos" aria-controls="panel-titulos" aria-current="page">Gerar títulos</button>
+      <button type="button" data-tab="boletos" aria-controls="panel-boletos">Emissão de títulos</button>
+      <button type="button" data-tab="sicoob" aria-controls="panel-sicoob">Cobrança Sicoob</button>
+      <button type="button" data-tab="nfse" aria-controls="panel-nfse">Emissão de nota fiscal mensal</button>
+      <button type="button" data-tab="site" aria-controls="panel-site">Enviar para o site</button>
+      <button type="button" data-tab="estados" aria-controls="panel-estados">Estados do lote</button>
+    </nav>
+
+    <section id="panel-titulos" class="page" data-panel="titulos" aria-label="Gerar títulos">
+      <p id="title-groups" class="message" hidden></p>
+      <form id="title-form">
+        <fieldset id="title-settings">
+          <legend>Filtros e dados complementares</legend>
+          <div class="fields">
+            <label>Empresa
+              <select name="company" required>
+                <option value="">Selecione a empresa</option>
+                <option value="sistemas">SIAC Sistemas</option>
+                <option value="host">SIAC Host</option>
+                <option value="services">SIAC Services</option>
+              </select>
+            </label>
+            <label>Mês de vencimento <input name="month" inputmode="numeric" maxlength="7" placeholder="MM/AAAA" required></label>
+            <label>Data de emissão <input name="date" inputmode="numeric" maxlength="10" placeholder="DD/MM/AAAA" required></label>
+            <label>Tipo de pessoa
+              <select name="person">
+                <option value="JGO">Jurídica Goiânia</option>
+                <option value="JOU">Jurídica Nerópolis</option>
+                <option value="F">Física</option>
+                <option value="todos">Ambas</option>
+              </select>
+            </label>
+          </div>
+          <div class="fields title-extra">
+            <label>Data de vencimento
+              <select name="due"><option value="todos">Todos</option><option value="dia">Por dia</option></select>
+            </label>
+            <label>Dia inicial <input name="from" type="number" min="1" max="31" value="1" disabled></label>
+            <label>Dia final <input name="to" type="number" min="1" max="31" value="31" disabled></label>
+            <label>Cliente inicial <input name="client" type="number" min="1" placeholder="Opcional"></label>
+            <label class="check"><input name="includeFirst" type="checkbox" checked> Gerar também para o inicial</label>
+          </div>
+          <button type="submit">Buscar títulos</button>
+        </fieldset>
+      </form>
+      <div id="titles-grid"></div>
+      <p id="titles-note" class="message"></p>
+      <div class="operation-bar">
+        <div><span id="title-count"></span><strong id="title-amount"></strong></div>
+        <button id="generate" class="primary" type="button" disabled>Gerar</button>
+      </div>
+    </section>
+
+    <section id="panel-boletos" class="page" data-panel="boletos" aria-label="Emissão de títulos" hidden>
+      <form id="bill-form">
+        <fieldset id="bill-settings">
+          <legend>Dados complementares e mensagens</legend>
+          <div class="fields bill-fields">
+            <label>% Multa ao mês <input name="fine" inputmode="decimal" value="0,00" required></label>
+            <label>Mora ao dia (R$) <input name="interest" inputmode="decimal" value="0,00" required></label>
+            <label class="wide">1ª mensagem <input name="message1" maxlength="80" value="Referente ao sistema de automação (SIAC / SIAD)"></label>
+            <label class="half">2ª mensagem <input name="message2" maxlength="80"></label>
+            <label class="half">3ª mensagem <input name="message3" maxlength="80"></label>
+          </div>
+        </fieldset>
+      </form>
+      <div id="bills-grid"></div>
+      <p id="bills-note" class="message"></p>
+      <div class="operation-bar">
+        <div><span id="bill-count"></span></div>
+        <div class="actions">
+          <button id="retry-bills" type="button" disabled>Recuperar PDFs pendentes</button>
+          <button id="emit-bills" class="primary" type="button" disabled>Emitir boletos em PDF</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="panel-sicoob" class="page" data-panel="sicoob" aria-label="Cobrança Sicoob" hidden>
+      <fieldset>
+        <legend>Preparar remessa</legend>
+        <div class="fields bank-fields">
+          <label>Conta de cobrança <select id="bank-account"></select></label>
+          <label>Salvar arquivos em <input id="bank-folder" value="Pasta de simulação" required></label>
+        </div>
+        <div class="actions">
+          <button id="select-all" type="button" disabled>Marcar todos</button>
+          <button id="select-none" type="button" disabled>Desmarcar todos</button>
+        </div>
+      </fieldset>
+      <div id="bank-grid"></div>
+      <p id="bank-note" class="message"></p>
+      <div class="operation-bar">
+        <div><span id="bank-count"></span><strong id="bank-amount"></strong></div>
+        <button id="make-remittance" class="primary" type="button" disabled>Gerar remessa dos selecionados</button>
+      </div>
+      <fieldset class="history">
+        <legend>Arquivos gerados</legend>
+        <div id="remittances-grid"></div>
+        <div class="fields return-fields">
+          <label>Arquivo de remessa <select id="remittance"></select></label>
+          <label>Retorno de exemplo
+            <select id="return-mode">
+              <option value="scenario">Aceites e rejeições do cenário</option>
+              <option value="accepted">Todos os registros aceitos</option>
+            </select>
+          </label>
+        </div>
+        <div class="actions">
+          <button id="save-original" type="button" disabled>Ver cópia original</button>
+          <button id="mark-sent" type="button" disabled>Confirmar envio pelo Sicoobnet</button>
+          <button id="process-return" class="primary" type="button" disabled>Processar retorno</button>
+        </div>
+      </fieldset>
+    </section>
+
+    <section id="panel-nfse" class="page" data-panel="nfse" aria-label="Emissão de nota fiscal mensal" hidden>
+      <form id="fiscal-form">
+        <fieldset id="fiscal-settings">
+          <legend>Dados da nota</legend>
+          <div class="fields">
+            <label id="fiscal-issuer-field" hidden>Empresa <select id="fiscal-issuer"></select></label>
+            <label>Mês de referência <input id="fiscal-month" readonly></label>
+            <label>Data de emissão <input name="date" inputmode="numeric" maxlength="10" placeholder="DD/MM/AAAA" required></label>
+            <label>Número inicial <input id="fiscal-next-note" readonly></label>
+            <label>RPS <input id="fiscal-next-rps" readonly></label>
+            <label>Discriminação de serviços
+              <select name="description">
+                <option value="siac">Siac</option>
+                <option value="host">Siac Host</option>
+                <option value="kontrol">Kontrol</option>
+              </select>
+            </label>
+            <label class="wide">Texto da discriminação <textarea name="text" rows="2" required></textarea></label>
+          </div>
+        </fieldset>
+      </form>
+      <div id="fiscal-grid"></div>
+      <p id="fiscal-note" class="message"></p>
+      <div class="operation-bar">
+        <div><span id="fiscal-count"></span></div>
+        <div class="actions">
+          <button id="recover-notes" type="button" disabled>Recuperar PDF pelo XML</button>
+          <button id="emit-notes" class="primary" type="button" disabled>Gerar notas</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="panel-site" class="page" data-panel="site" aria-label="Enviar para o site" hidden>
+      <fieldset>
+        <legend>Documentos do lote</legend>
+        <p>Boletos aptos após o aceite do banco. NFS-e aptas após a autorização e a geração do PDF.</p>
+        <p class="muted">Avisos por e-mail desativados nesta proposta.</p>
+      </fieldset>
+      <div id="site-grid"></div>
+      <p id="site-note" class="message"></p>
+      <div class="operation-bar">
+        <div><span id="site-count"></span></div>
+        <div class="actions">
+          <button id="retry-site" type="button" disabled>Reenviar PDFs pendentes</button>
+          <button id="publish" class="primary" type="button" disabled>Iniciar envio</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="panel-estados" class="page" data-panel="estados" aria-label="Estados do lote" hidden>
+      <fieldset>
+        <legend>Acompanhar por título</legend>
+        <label class="record-picker">Cliente e documento <select id="record"></select></label>
+      </fieldset>
+      <div id="state-map"></div>
+      <div id="state-detail"></div>
+      <details class="rules" id="state-issue-data" hidden>
+        <summary>Dados usados na emissão</summary>
+        <div id="state-issue-values"></div>
+      </details>
+      <div id="state-history"></div>
+      <div class="actions repair-actions">
+        <button id="correct-account" type="button" hidden>Corrigir conta de exemplo</button>
+        <button id="correct-rejection" type="button" hidden>Registrar correção do boleto de exemplo</button>
+      </div>
+      <details class="rules">
+        <summary>Regras e origem dos dados</summary>
+        <dl class="rule-list">
+          <div><dt>Gerar títulos</dt><dd>Empresa, mês, tipo de pessoa, dias e cliente inicial recortam os cadastros. O título guarda documento, valor, vencimento, empresa e conta de cobrança. A conta de crédito exibida no legado fica fora do protótipo: a gravação usa o plano resolvido por empresa ou representante.</dd></div>
+          <div><dt>Emissão de títulos</dt><dd>O SAC reutiliza os documentos do lote. Multa, mora e mensagens viram dados do boleto. A tela legada rotula a mora como percentual, mas o componente recebe <code>ValorMoraJuros</code>. O protótipo usa R$ e deixa essa unidade para confirmação com o financeiro.</dd></div>
+          <div><dt>Cobrança Sicoob</dt><dd>A seleção é feita por conta e por documento com PDF pronto. O arquivo guarda os dados conferidos. O envio é confirmado pelo operador e o retorno registra aceites e rejeições por documento. Os resultados simulados demonstram a proposta de controle do registro.</dd></div>
+          <div><dt>Emissão mensal</dt><dd>O lote herda empresa e mês de referência. O SAC aplica a elegibilidade fiscal e calcula os números iniciais a partir do cadastro e do histórico. O valor de serviço e o valor a cobrar aparecem em colunas separadas. Uma nota autorizada com PDF pendente segue para recuperação pelo XML.</dd></div>
+          <div><dt>Enviar para o site</dt><dd>Boleto e nota têm estados próprios. A publicação confirma o PDF e o cadastro correspondente. A retomada usa o mesmo documento e tenta apenas os arquivos pendentes.</dd></div>
+        </dl>
+      </details>
+    </section>
+
+    <footer class="status">
+      <p id="status" role="status">Informe os dados de geração ou clique em Carregar exemplo.</p>
+      <span>Dados fictícios</span>
+    </footer>
+  </main>
+
+  <dialog id="operation-dialog" aria-labelledby="dialog-title">
+    <header><h2 id="dialog-title"></h2></header>
+    <div id="dialog-body"></div>
+    <form method="dialog" class="actions dialog-actions">
+      <button id="dialog-cancel" value="cancel">Cancelar</button>
+      <button id="dialog-confirm" class="primary" value="confirm">Confirmar</button>
+    </form>
+  </dialog>
+</body>
+</html>

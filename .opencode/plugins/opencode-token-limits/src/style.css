@@ -1,0 +1,613 @@
+/* ------------------------------------------------------------------
+   opencode-token-limits
+   Reprodução do card "Limits" do print + rodapé de tokens/min.
+   Tudo prefixado com `tl-` para não vazar estilos no app.
+
+   Medidas calibradas pelo print de referência (card ~336x301, padding 20,
+   três linhas com pitch ~48px e área vazia antes do rodapé).
+   ------------------------------------------------------------------ */
+
+.tl-root {
+  position: fixed;
+  top: 52px;
+  right: 16px;
+  z-index: 2147483000;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  width: max-content;
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.tl-root *,
+.tl-root *::before,
+.tl-root *::after {
+  box-sizing: border-box;
+}
+
+/* --- ícone (sempre visível; o card fica oculto por padrão) -------- */
+
+.tl-trigger {
+  width: 30px;
+  height: 30px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 9px;
+  background: #1b1b1b;
+  color: #e9e9e9;
+  cursor: pointer;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+  transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+}
+
+.tl-trigger:hover,
+.tl-trigger[data-active="true"] {
+  background: #242424;
+  border-color: rgba(255, 255, 255, 0.22);
+}
+
+.tl-trigger:focus-visible {
+  outline: 2px solid #4ac98b;
+  outline-offset: 2px;
+}
+
+.tl-trigger svg {
+  width: 16px;
+  height: 16px;
+  display: block;
+}
+
+/* --- card --------------------------------------------------------- */
+
+.tl-card {
+  width: 336px;
+  min-height: 310px;
+  padding: 20px 20px 18px;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid #303030;
+  border-radius: 12px;
+  background: #1c1c1c;
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.55), 0 2px 8px rgba(0, 0, 0, 0.35);
+  color: #ededed;
+  transform-origin: top right;
+  animation: tl-in 0.16s ease-out;
+}
+
+@keyframes tl-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tl-card {
+    animation: none;
+  }
+  .tl-bar-fill,
+  .tl-trigger {
+    transition: none;
+  }
+}
+
+.tl-card--docked {
+  width: 100%;
+  min-height: 0;
+  box-shadow: none;
+  animation: none;
+}
+
+.tl-dock {
+  padding: 12px;
+}
+
+.tl-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  line-height: 20px;
+}
+
+.tl-title {
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.1px;
+  color: #f5f5f5;
+}
+
+.tl-chevron {
+  font-size: 18px;
+  line-height: 1;
+  color: #8a8a8a;
+}
+
+.tl-sub {
+  margin-top: 4px;
+  font-size: 13px;
+  line-height: 18px;
+  color: #8d8d8d;
+}
+
+.tl-rows {
+  margin-top: 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.tl-row {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.tl-row-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  line-height: 18px;
+}
+
+.tl-row-left {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+}
+
+.tl-row-label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #f0f0f0;
+}
+
+.tl-row-reset {
+  font-size: 12px;
+  color: #8d8d8d;
+  white-space: nowrap;
+}
+
+.tl-row-pct {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #f0f0f0;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.tl-bar {
+  height: 6px;
+  border-radius: 999px;
+  background: #3a3a3a;
+  overflow: hidden;
+}
+
+.tl-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: #4ac98b;
+  transition: width 0.35s ease;
+}
+
+/* --- rodapé: tokens por minuto ------------------------------------ */
+
+.tl-foot {
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid #2c2c2c;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.tl-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #4ac98b;
+  flex: none;
+}
+
+.tl-tpm {
+  font-size: 13px;
+  font-weight: 700;
+  color: #f0f0f0;
+  font-variant-numeric: tabular-nums;
+}
+
+.tl-tpm-label {
+  font-size: 11px;
+  color: #8d8d8d;
+}
+
+.tl-spark {
+  margin-left: auto;
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 18px;
+}
+
+.tl-spark-bar {
+  width: 3px;
+  min-height: 1px;
+  border-radius: 1px;
+  background: #4ac98b;
+  opacity: 0.7;
+}
+
+/* --- contexto por sessão (nova seção do card) ---------------------- */
+
+.tl-section {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid #2c2c2c;
+}
+
+.tl-section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.tl-section-title {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: #9a9a9a;
+}
+
+.tl-section-hint {
+  font-size: 10.5px;
+  color: #6f6f6f;
+  white-space: nowrap;
+}
+
+.tl-section-actions {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+/* Botão minimalista de ordenação (↓ maior→menor / ↑ menor→maior). */
+button.tl-sort {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: #8a8a8a;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 12px;
+  line-height: 1;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+button.tl-sort:hover {
+  background: #2a2a2a;
+  color: #f0f0f0;
+}
+
+button.tl-sort:focus-visible {
+  outline: 2px solid #4ac98b;
+  outline-offset: 1px;
+}
+
+.tl-sessions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 340px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #3a3a3a transparent;
+}
+
+.tl-sessions::-webkit-scrollbar {
+  width: 6px;
+}
+
+.tl-sessions::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: #3a3a3a;
+}
+
+.tl-session {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 7px 9px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+}
+
+.tl-session.is-current {
+  background: #212121;
+  border-color: #303030;
+}
+
+.tl-session-top {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  min-width: 0;
+  line-height: 16px;
+}
+
+.tl-session-name {
+  min-width: 0;
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 12px;
+  font-weight: 500;
+  color: #e8e8e8;
+}
+
+.tl-session-badge {
+  flex: none;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  color: #7c7c7c;
+}
+
+.tl-session-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 1px;
+  flex: none;
+}
+
+/* Botões minimalistas de ação por sessão (/compact e /handoff). */
+button.tl-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: #8a8a8a;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, opacity 0.15s ease;
+}
+
+button.tl-action svg {
+  width: 12px;
+  height: 12px;
+  display: block;
+}
+
+button.tl-action .tl-spin {
+  font-size: 11px;
+  line-height: 1;
+}
+
+button.tl-action:hover:not(:disabled) {
+  background: #2f2f2f;
+  color: #f0f0f0;
+}
+
+button.tl-action:focus-visible {
+  outline: 2px solid #4ac98b;
+  outline-offset: 1px;
+}
+
+button.tl-action:disabled {
+  cursor: default;
+  opacity: 0.45;
+}
+
+button.tl-action[data-busy="true"] {
+  color: #4ac98b;
+  opacity: 1;
+}
+
+.tl-session-pct {
+  flex: none;
+  font-size: 11.5px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.tl-session-bar {
+  height: 4px;
+  border-radius: 999px;
+  background: #333;
+  overflow: hidden;
+}
+
+.tl-session-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.35s ease;
+}
+
+.tl-session-meta {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 10px;
+  line-height: 1.35;
+  color: #757575;
+  font-variant-numeric: tabular-nums;
+}
+
+.tl-session-model {
+  color: #626262;
+}
+
+.tl-session.is-unknown .tl-session-name {
+  color: #a9a9a9;
+}
+
+/* Regra de cor pedida: verde <= 60%, laranja 61–90%, vermelho >= 91%. */
+.tl-tone-green {
+  color: #4ac98b;
+}
+
+.tl-session-fill.tl-tone-green {
+  background: #4ac98b;
+}
+
+.tl-tone-orange {
+  color: #e5a54b;
+}
+
+.tl-session-fill.tl-tone-orange {
+  background: #e5a54b;
+}
+
+.tl-tone-red {
+  color: #e5484d;
+}
+
+.tl-session-fill.tl-tone-red {
+  background: #e5484d;
+}
+
+.tl-tone-none {
+  color: #7c7c7c;
+}
+
+.tl-session-fill.tl-tone-none {
+  background: #3a3a3a;
+}
+
+.tl-context-warn {
+  margin-top: 8px;
+  font-size: 10.5px;
+  line-height: 1.4;
+  color: #e5484d;
+}
+
+/* O ícone ganha um anel com a cor do contexto da sessão atual. */
+.tl-trigger[data-tone="green"] {
+  border-color: rgba(74, 201, 139, 0.55);
+}
+
+.tl-trigger[data-tone="orange"] {
+  border-color: rgba(229, 165, 75, 0.65);
+}
+
+.tl-trigger[data-tone="red"] {
+  border-color: rgba(229, 72, 77, 0.8);
+  box-shadow: 0 0 0 2px rgba(229, 72, 77, 0.18), 0 2px 10px rgba(0, 0, 0, 0.45);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tl-session-fill {
+    transition: none;
+  }
+}
+
+/* --- procedência / atualização (acrescido na correção da fonte) ---- */
+
+.tl-head-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* O "›" do print agora abre o Console oficial; o "↻" força a releitura. */
+button.tl-chevron {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+button.tl-chevron:hover {
+  color: #f0f0f0;
+}
+
+button.tl-chevron:focus-visible {
+  outline: 2px solid #4ac98b;
+  outline-offset: 2px;
+}
+
+.tl-refresh {
+  font-size: 14px;
+}
+
+.tl-spin {
+  display: inline-block;
+  animation: tl-rotate 0.9s linear infinite;
+}
+
+@keyframes tl-rotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tl-spin {
+    animation: none;
+  }
+}
+
+.tl-warn,
+.tl-hint {
+  margin-top: 8px;
+  font-size: 10.5px;
+  line-height: 1.4;
+}
+
+.tl-warn {
+  color: #e5a54b;
+}
+
+.tl-hint {
+  color: #6f6f6f;
+}
+
+.tl-card.is-stale .tl-row-pct {
+  color: #e5a54b;
+}
+
+/* --- nota de rodapé: renovação da assinatura ----------------------- */
+
+.tl-renewal {
+  margin-top: 10px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  line-height: 1.4;
+  color: #4ac98b;
+  font-variant-numeric: tabular-nums;
+}
+
+.tl-renewal-icon {
+  width: 13px;
+  height: 13px;
+  flex: none;
+  color: #4ac98b;
+}

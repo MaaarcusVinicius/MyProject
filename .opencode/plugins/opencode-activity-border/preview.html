@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Borda de atividade — preview</title>
+    <link rel="stylesheet" href="./src/style.css" />
+    <style>
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background: #14151a;
+        color: #e7e9ee;
+        font-family: "Segoe UI", system-ui, sans-serif;
+        display: grid;
+        place-items: center;
+      }
+      main {
+        max-width: 520px;
+        padding: 32px;
+        line-height: 1.5;
+      }
+      h1 {
+        font-size: 18px;
+        margin: 0 0 12px;
+      }
+      p {
+        margin: 0 0 10px;
+        color: #a4a9b6;
+        font-size: 14px;
+      }
+      button {
+        margin-top: 16px;
+        padding: 8px 14px;
+        border-radius: 8px;
+        border: 1px solid #3a3d47;
+        background: #20222b;
+        color: inherit;
+        font: inherit;
+        cursor: pointer;
+      }
+      button:hover {
+        background: #2a2d38;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Borda de atividade</h1>
+      <p>
+        Esta é a moldura que aparece na janela enquanto o agente trabalha. No
+        plugin real ela acende sozinha quando alguma sessão fica
+        <code>running</code> e apaga ~0,7 s depois que o agente fica ocioso.
+      </p>
+      <p>Espessura padrão: 3 px. Cor padrão: <code>#2f7bff</code>.</p>
+      <button id="toggle">Ligar / desligar</button>
+    </main>
+
+    <div class="oab-root" data-active="true" data-enabled="true" style="--oab-width: 3px; --oab-speed: 4.5s; --oab-color: #2f7bff">
+      <div class="oab-ring"></div>
+      <div class="oab-bloom"></div>
+    </div>
+
+    <script>
+      const root = document.querySelector(".oab-root")
+      document.getElementById("toggle").addEventListener("click", () => {
+        root.dataset.enabled = root.dataset.enabled === "true" ? "false" : "true"
+      })
+    </script>
+  </body>
+</html>
