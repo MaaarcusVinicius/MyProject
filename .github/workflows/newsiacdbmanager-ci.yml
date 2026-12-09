@@ -1,0 +1,72 @@
+name: NewSiacDbManager CI
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "SiacDBManager/NewSiacDbManager/**"
+      - ".github/workflows/newsiacdbmanager-ci.yml"
+  pull_request:
+    paths:
+      - "SiacDBManager/NewSiacDbManager/**"
+      - ".github/workflows/newsiacdbmanager-ci.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: newsiacdbmanager-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    working-directory: SiacDBManager/NewSiacDbManager
+
+jobs:
+  validate:
+    name: Typecheck, lint, test, build e Rust
+    runs-on: windows-latest
+    timeout-minutes: 60
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: SiacDBManager/NewSiacDbManager/package-lock.json
+
+      - name: Configurar Rust 1.94 (MSVC, rustfmt e clippy)
+        uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: "1.94"
+          targets: x86_64-pc-windows-msvc
+          components: rustfmt, clippy
+
+      - name: Instalar dependências npm
+        run: npm ci
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Testes frontend
+        run: npm run test:run
+
+      - name: Build frontend
+        run: npm run build
+
+      - name: Formatação Rust
+        run: cargo fmt --manifest-path src-tauri/Cargo.toml --all -- --check
+
+      - name: Clippy (warnings como erro)
+        run: cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets --all-features -- -D warnings
+
+      - name: Testes Rust
+        run: cargo test --manifest-path src-tauri/Cargo.toml --all-targets --all-features
