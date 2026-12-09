@@ -40,10 +40,9 @@ jobs:
           cache: npm
           cache-dependency-path: SiacDBManager/NewSiacDbManager/package-lock.json
 
-      - name: Configurar Rust 1.94 (MSVC, rustfmt e clippy)
-        uses: dtolnay/rust-toolchain@master
+      - name: Configurar Rust stable (MSVC, rustfmt e clippy)
+        uses: dtolnay/rust-toolchain@stable
         with:
-          toolchain: "1.94"
           targets: x86_64-pc-windows-msvc
           components: rustfmt, clippy
 
