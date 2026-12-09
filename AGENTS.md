@@ -53,3 +53,5 @@ Convenções para qualquer agente (OpenCode Desktop 2.3.0) que trabalhe neste re
   faça `git commit -a` nem `git add .` — selecione caminhos explícitos por sessão.
 - `.opencode/` não está no `.gitignore`; os arquivos são versionáveis, mas hoje
   estão untracked.
+
+- Resumo: pt-BR + Conventional Commits (tipo(escopo): descrição) + emoji pertinente + sem Co-Authored-By.
