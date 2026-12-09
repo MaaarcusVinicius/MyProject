@@ -55,3 +55,8 @@ Convenções para qualquer agente (OpenCode Desktop 2.3.0) que trabalhe neste re
   estão untracked.
 
 - Resumo: pt-BR + Conventional Commits (tipo(escopo): descrição) + emoji pertinente + sem Co-Authored-By.
+Iniciar a Descriação do Commit com `#NewSiacDBMAnager [Data DD-MM-YYY] - V1`
+
+Vamos classificar a quantidade de commit por data e versão, cada commit diario adiciona mais um digito no final da escrita, exemplo abaixo ...
+`#NewSiacDBMAnager 09-12-2026 - V1`
+`#NewSiacDBMAnager 09-12-2026 - V2`
